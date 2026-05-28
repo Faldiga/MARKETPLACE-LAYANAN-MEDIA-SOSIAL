@@ -1,0 +1,4443 @@
+cat > /mnt/user-data/outputs/ascmimosa.html << 'HTMLEOF'
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ascmimosa — Social Media Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============================================================
+   ROOT VARIABLES — Edit here to retheme the entire site
+   ============================================================ */
+      :root {
+        /* Brand Colors */
+        --pink-50: #fff0f5;
+        --pink-100: #ffd6e7;
+        --pink-200: #ffadd1;
+        --pink-300: #ff80b8;
+        --pink-400: #f7559e;
+        --pink-500: #e8357f;
+        --pink-600: #c41c64;
+        --pink-700: #9b104d;
+        --pink-800: #720937;
+        --pink-900: #4a0223;
+
+        --rose-400: #fb7185;
+        --rose-500: #f43f5e;
+        --violet-400: #a78bfa;
+        --violet-500: #8b5cf6;
+
+        /* Semantic */
+        --accent: var(--pink-500);
+        --accent-light: var(--pink-100);
+        --accent-hover: var(--pink-600);
+        --accent-glow: rgba(232, 53, 127, 0.25);
+
+        /* Light Mode Surface */
+        --bg-page: #fdf2f7;
+        --bg-surface: #ffffff;
+        --bg-elevated: #fff8fb;
+        --bg-glass: rgba(255, 255, 255, 0.72);
+        --bg-overlay: rgba(255, 240, 245, 0.85);
+
+        /* Text */
+        --text-primary: #1a0a12;
+        --text-secondary: #6b3a52;
+        --text-muted: #a07086;
+        --text-inverse: #ffffff;
+
+        /* Borders */
+        --border: rgba(232, 53, 127, 0.15);
+        --border-strong: rgba(232, 53, 127, 0.3);
+
+        /* Shadows */
+        --shadow-sm: 0 1px 4px rgba(232, 53, 127, 0.08);
+        --shadow-md: 0 4px 16px rgba(232, 53, 127, 0.12);
+        --shadow-lg: 0 8px 32px rgba(232, 53, 127, 0.16);
+        --shadow-xl: 0 16px 56px rgba(232, 53, 127, 0.2);
+
+        /* Layout */
+        --radius-sm: 6px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --radius-xl: 24px;
+        --radius-full: 9999px;
+
+        /* Typography */
+        --font-display: "Sora", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+
+        /* Spacing */
+        --space-xs: 4px;
+        --space-sm: 8px;
+        --space-md: 16px;
+        --space-lg: 24px;
+        --space-xl: 40px;
+        --space-2xl: 64px;
+
+        /* Transitions */
+        --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+        /* Navbar */
+        --navbar-h: 64px;
+      }
+
+      /* ============================================================
+   DARK MODE
+   ============================================================ */
+      [data-theme="dark"] {
+        --bg-page: #0f0610;
+        --bg-surface: #1a0d18;
+        --bg-elevated: #221120;
+        --bg-glass: rgba(26, 13, 24, 0.8);
+        --bg-overlay: rgba(26, 13, 24, 0.9);
+
+        --text-primary: #fde8f1;
+        --text-secondary: #d49db8;
+        --text-muted: #8a5472;
+
+        --border: rgba(232, 53, 127, 0.2);
+        --border-strong: rgba(232, 53, 127, 0.38);
+
+        --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+        --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+        --shadow-xl: 0 16px 56px rgba(0, 0, 0, 0.7);
+      }
+
+      /* ============================================================
+   RESET & BASE
+   ============================================================ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--bg-page);
+        color: var(--text-primary);
+        line-height: 1.6;
+        font-size: 15px;
+        transition:
+          background var(--transition-slow),
+          color var(--transition-slow);
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        outline: none;
+        background: none;
+        font-family: inherit;
+      }
+      input,
+      textarea,
+      select {
+        font-family: inherit;
+        outline: none;
+        border: none;
+        background: none;
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--font-display);
+        line-height: 1.25;
+      }
+
+      /* ============================================================
+   SCROLLBAR
+   ============================================================ */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-page);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--pink-200);
+        border-radius: var(--radius-full);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--pink-400);
+      }
+
+      /* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-page);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        gap: var(--space-lg);
+        transition:
+          opacity var(--transition-slow),
+          visibility var(--transition-slow);
+      }
+
+      #loading-screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loader-logo {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--pink-500), var(--violet-400));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: pulse-logo 1.2s ease-in-out infinite;
+      }
+
+      @keyframes pulse-logo {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(0.97);
+        }
+      }
+
+      .loader-bar {
+        width: 160px;
+        height: 3px;
+        background: var(--border);
+        border-radius: var(--radius-full);
+        overflow: hidden;
+      }
+
+      .loader-bar::after {
+        content: "";
+        display: block;
+        height: 100%;
+        width: 40%;
+        background: linear-gradient(90deg, var(--pink-400), var(--violet-400));
+        border-radius: var(--radius-full);
+        animation: loading-slide 1s ease-in-out infinite;
+      }
+
+      @keyframes loading-slide {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(350%);
+        }
+      }
+
+      /* ============================================================
+   NAVBAR
+   ============================================================ */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--navbar-h);
+        background: var(--bg-glass);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        z-index: 1000;
+        transition:
+          background var(--transition-normal),
+          box-shadow var(--transition-normal);
+      }
+
+      .navbar.scrolled {
+        box-shadow: var(--shadow-md);
+      }
+
+      .navbar-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+        height: 100%;
+        padding: 0 var(--space-lg);
+        display: flex;
+        align-items: center;
+        gap: var(--space-lg);
+      }
+
+      /* Logo */
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        flex-shrink: 0;
+        text-decoration: none;
+      }
+
+      .nav-logo-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-md);
+        background: linear-gradient(135deg, var(--pink-500), var(--violet-400));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        box-shadow: 0 2px 12px var(--accent-glow);
+        transition:
+          transform var(--transition-fast),
+          box-shadow var(--transition-fast);
+      }
+
+      .nav-logo:hover .nav-logo-mark {
+        transform: scale(1.08) rotate(-4deg);
+        box-shadow: 0 4px 20px var(--accent-glow);
+      }
+
+      .nav-logo-text {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 18px;
+        background: linear-gradient(135deg, var(--pink-500), var(--violet-500));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Nav Menu */
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        flex: 1;
+      }
+
+      .nav-link {
+        padding: 7px 14px;
+        border-radius: var(--radius-full);
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        transition: all var(--transition-fast);
+        white-space: nowrap;
+        position: relative;
+      }
+
+      .nav-link:hover {
+        color: var(--accent);
+        background: var(--accent-light);
+      }
+
+      .nav-link.active {
+        color: var(--accent);
+        background: var(--accent-light);
+      }
+
+      /* Search */
+      .nav-search {
+        flex: 1;
+        max-width: 320px;
+        position: relative;
+      }
+
+      .nav-search-input {
+        width: 100%;
+        height: 38px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-full);
+        padding: 0 16px 0 40px;
+        font-size: 13px;
+        color: var(--text-primary);
+        transition: all var(--transition-fast);
+      }
+
+      .nav-search-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .nav-search-input:focus {
+        border-color: var(--pink-300);
+        box-shadow: 0 0 0 3px var(--accent-glow);
+        background: var(--bg-surface);
+      }
+
+      .nav-search-icon {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 16px;
+        pointer-events: none;
+      }
+
+      /* Nav Actions */
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        flex-shrink: 0;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: var(--radius-full);
+        padding: 8px 18px;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        white-space: nowrap;
+        border: none;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
+      }
+
+      .btn-ghost:hover {
+        background: var(--accent-light);
+        color: var(--accent);
+        border-color: var(--pink-200);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--pink-500), var(--pink-400));
+        color: #fff;
+        box-shadow: 0 2px 12px var(--accent-glow);
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, var(--pink-600), var(--pink-500));
+        transform: translateY(-1px);
+        box-shadow: 0 4px 20px var(--accent-glow);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+
+      /* Dark mode toggle */
+      .theme-toggle {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--radius-full);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+      }
+
+      .theme-toggle:hover {
+        color: var(--accent);
+        border-color: var(--pink-300);
+        background: var(--accent-light);
+      }
+
+      /* Hamburger */
+      .hamburger {
+        display: none;
+        width: 38px;
+        height: 38px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        cursor: pointer;
+        border-radius: var(--radius-md);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+      }
+
+      .hamburger span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--text-secondary);
+        border-radius: 2px;
+        transition: all var(--transition-fast);
+      }
+
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* Mobile Nav Drawer */
+      .mobile-nav {
+        position: fixed;
+        top: var(--navbar-h);
+        left: 0;
+        right: 0;
+        background: var(--bg-glass);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        padding: var(--space-md);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        z-index: 999;
+        transform: translateY(-110%);
+        opacity: 0;
+        transition:
+          transform var(--transition-normal),
+          opacity var(--transition-normal);
+        pointer-events: none;
+      }
+
+      .mobile-nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mobile-nav .nav-link {
+        padding: 10px 16px;
+        border-radius: var(--radius-md);
+        font-size: 15px;
+      }
+
+      .mobile-nav-actions {
+        display: flex;
+        gap: var(--space-sm);
+        padding-top: var(--space-sm);
+        border-top: 1px solid var(--border);
+      }
+
+      .mobile-nav-actions .btn {
+        flex: 1;
+        justify-content: center;
+      }
+
+      /* Notification badge */
+      .notif-btn {
+        position: relative;
+        width: 38px;
+        height: 38px;
+        border-radius: var(--radius-full);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+      }
+
+      .notif-btn:hover {
+        color: var(--accent);
+        border-color: var(--pink-300);
+        background: var(--accent-light);
+      }
+
+      .notif-badge {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        width: 16px;
+        height: 16px;
+        border-radius: var(--radius-full);
+        background: var(--accent);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--bg-page);
+        animation: badge-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @keyframes badge-pop {
+        from {
+          transform: scale(0);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+
+      /* ============================================================
+   HERO SECTION
+   ============================================================ */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding-top: var(--navbar-h);
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 70% 30%,
+            rgba(232, 53, 127, 0.12) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 50% 50% at 20% 80%,
+            rgba(139, 92, 246, 0.1) 0%,
+            transparent 60%
+          ),
+          var(--bg-page);
+        z-index: 0;
+      }
+
+      /* Decorative blobs */
+      .hero-blob {
+        position: absolute;
+        border-radius: var(--radius-full);
+        filter: blur(60px);
+        z-index: 0;
+        animation: blob-float 8s ease-in-out infinite;
+      }
+
+      .hero-blob-1 {
+        width: 400px;
+        height: 400px;
+        background: rgba(232, 53, 127, 0.12);
+        top: -100px;
+        right: 10%;
+        animation-delay: 0s;
+      }
+
+      .hero-blob-2 {
+        width: 300px;
+        height: 300px;
+        background: rgba(139, 92, 246, 0.1);
+        bottom: 5%;
+        left: 5%;
+        animation-delay: -3s;
+      }
+
+      .hero-blob-3 {
+        width: 200px;
+        height: 200px;
+        background: rgba(251, 113, 133, 0.12);
+        top: 40%;
+        left: 40%;
+        animation-delay: -6s;
+      }
+
+      @keyframes blob-float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(20px, -20px) scale(1.05);
+        }
+        66% {
+          transform: translate(-15px, 15px) scale(0.95);
+        }
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 1400px;
+        margin: 0 auto;
+        width: 100%;
+        padding: var(--space-2xl) var(--space-lg);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: var(--space-2xl);
+      }
+
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
+        background: var(--accent-light);
+        border: 1px solid var(--pink-200);
+        border-radius: var(--radius-full);
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--pink-600);
+        width: fit-content;
+        animation: fade-in-up 0.6s ease both;
+      }
+
+      .hero-badge-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: var(--radius-full);
+        animation: pulse-dot 1.5s ease-in-out infinite;
+      }
+
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.6);
+          opacity: 0.6;
+        }
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(36px, 5vw, 60px);
+        font-weight: 700;
+        line-height: 1.12;
+        animation: fade-in-up 0.6s 0.1s ease both;
+      }
+
+      .hero-title .gradient-text {
+        background: linear-gradient(
+          135deg,
+          var(--pink-500) 20%,
+          var(--violet-400) 80%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-desc {
+        font-size: 16px;
+        color: var(--text-secondary);
+        max-width: 480px;
+        line-height: 1.75;
+        animation: fade-in-up 0.6s 0.2s ease both;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        animation: fade-in-up 0.6s 0.3s ease both;
+      }
+
+      .btn-lg {
+        padding: 12px 28px;
+        font-size: 15px;
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: var(--space-xl);
+        animation: fade-in-up 0.6s 0.4s ease both;
+      }
+
+      .hero-stat-value {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--pink-500), var(--violet-400));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-stat-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      /* Hero Visual — floating cards */
+      .hero-visual {
+        position: relative;
+        height: 480px;
+        animation: fade-in-up 0.6s 0.2s ease both;
+      }
+
+      .floating-card {
+        position: absolute;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: var(--space-md);
+        box-shadow: var(--shadow-lg);
+        backdrop-filter: blur(8px);
+      }
+
+      .floating-card-main {
+        width: 280px;
+        top: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: float-card 6s ease-in-out infinite;
+      }
+
+      .floating-card-stat {
+        width: 140px;
+        bottom: 80px;
+        left: 0;
+        animation: float-card 7s 1s ease-in-out infinite;
+      }
+
+      .floating-card-badge {
+        width: 160px;
+        top: 20px;
+        right: 0;
+        animation: float-card 5s 2s ease-in-out infinite;
+      }
+
+      @keyframes float-card {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      .floating-card-main.float-card {
+        animation: float-card-center 6s ease-in-out infinite;
+      }
+
+      @keyframes float-card-center {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(-12px);
+        }
+      }
+
+      .fc-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: var(--space-sm);
+      }
+
+      .fc-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-full);
+        background: linear-gradient(135deg, var(--pink-400), var(--violet-400));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: #fff;
+        flex-shrink: 0;
+      }
+
+      .fc-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      .fc-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .fc-metric {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+      }
+
+      .fc-metric-value {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .fc-metric-label {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .fc-platform {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        background: var(--accent-light);
+        border-radius: var(--radius-md);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--pink-600);
+      }
+
+      .fc-bar-wrap {
+        height: 4px;
+        background: var(--bg-elevated);
+        border-radius: var(--radius-full);
+        margin-top: var(--space-sm);
+        overflow: hidden;
+      }
+
+      .fc-bar {
+        height: 100%;
+        border-radius: var(--radius-full);
+        background: linear-gradient(90deg, var(--pink-400), var(--violet-400));
+        animation: bar-fill 2s 1s ease both;
+      }
+
+      @keyframes bar-fill {
+        from {
+          width: 0;
+        }
+      }
+
+      /* ============================================================
+   ANIMATIONS UTILITIES
+   ============================================================ */
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ============================================================
+   SECTION LAYOUT
+   ============================================================ */
+      .section {
+        padding: var(--space-2xl) var(--space-lg);
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .section-header {
+        text-align: center;
+        max-width: 560px;
+        margin: 0 auto var(--space-xl);
+      }
+
+      .section-tag {
+        display: inline-block;
+        background: var(--accent-light);
+        color: var(--pink-600);
+        border: 1px solid var(--pink-200);
+        border-radius: var(--radius-full);
+        padding: 4px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-bottom: var(--space-sm);
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(26px, 4vw, 40px);
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: var(--space-sm);
+      }
+
+      .section-desc {
+        font-size: 15px;
+        color: var(--text-secondary);
+        line-height: 1.7;
+      }
+
+      /* ============================================================
+   STORY / HIGHLIGHTS
+   ============================================================ */
+      .stories-section {
+        padding: var(--space-xl) var(--space-lg) 0;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .stories-row {
+        display: flex;
+        gap: var(--space-md);
+        overflow-x: auto;
+        padding-bottom: var(--space-md);
+        scrollbar-width: none;
+      }
+
+      .stories-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .story-item {
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+
+      .story-ring {
+        width: 64px;
+        height: 64px;
+        border-radius: var(--radius-full);
+        padding: 3px;
+        background: linear-gradient(135deg, var(--pink-500), var(--violet-400));
+        transition:
+          transform var(--transition-fast),
+          box-shadow var(--transition-fast);
+      }
+
+      .story-ring:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 3px var(--accent-glow);
+      }
+
+      .story-ring.seen {
+        background: var(--border);
+      }
+
+      .story-avatar {
+        width: 100%;
+        height: 100%;
+        border-radius: var(--radius-full);
+        background: var(--bg-elevated);
+        border: 2px solid var(--bg-surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--accent);
+        font-family: var(--font-display);
+      }
+
+      .story-label {
+        font-size: 11px;
+        color: var(--text-secondary);
+        text-align: center;
+        max-width: 70px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* ============================================================
+   MAIN LAYOUT (3 columns)
+   ============================================================ */
+      .main-layout {
+        max-width: 1400px;
+        margin: var(--space-lg) auto 0;
+        padding: 0 var(--space-lg) var(--space-2xl);
+        display: grid;
+        grid-template-columns: 260px 1fr 280px;
+        gap: var(--space-lg);
+        align-items: start;
+      }
+
+      /* ============================================================
+   SIDEBAR LEFT — Profile Card
+   ============================================================ */
+      .sidebar-left {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        position: sticky;
+        top: calc(var(--navbar-h) + 16px);
+      }
+
+      .profile-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: box-shadow var(--transition-fast);
+      }
+
+      .profile-card:hover {
+        box-shadow: var(--shadow-md);
+      }
+
+      .profile-cover {
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          var(--pink-400) 0%,
+          var(--violet-400) 100%
+        );
+        position: relative;
+      }
+
+      .profile-cover-pattern {
+        position: absolute;
+        inset: 0;
+        opacity: 0.3;
+        background-image: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.4) 1px,
+          transparent 1px
+        );
+        background-size: 14px 14px;
+      }
+
+      .profile-body {
+        padding: 0 var(--space-md) var(--space-md);
+      }
+
+      .profile-avatar-wrap {
+        width: 64px;
+        height: 64px;
+        border-radius: var(--radius-full);
+        padding: 3px;
+        background: linear-gradient(135deg, var(--pink-500), var(--violet-400));
+        margin-top: -32px;
+        margin-bottom: var(--space-sm);
+        position: relative;
+      }
+
+      .profile-avatar {
+        width: 100%;
+        height: 100%;
+        border-radius: var(--radius-full);
+        background: var(--bg-surface);
+        border: 2px solid var(--bg-surface);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .profile-online {
+        position: absolute;
+        bottom: 3px;
+        right: 3px;
+        width: 14px;
+        height: 14px;
+        border-radius: var(--radius-full);
+        background: #22c55e;
+        border: 2px solid var(--bg-surface);
+      }
+
+      .profile-name {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .profile-handle {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .profile-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-sm);
+        margin-top: var(--space-md);
+        padding-top: var(--space-md);
+        border-top: 1px solid var(--border);
+      }
+
+      .profile-stat {
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .profile-stat-value {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-primary);
+        transition: color var(--transition-fast);
+      }
+
+      .profile-stat:hover .profile-stat-value {
+        color: var(--accent);
+      }
+
+      .profile-stat-label {
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      /* Upload Button */
+      .upload-btn {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        width: 100%;
+        padding: 10px 16px;
+        background: linear-gradient(135deg, var(--pink-500), var(--pink-400));
+        color: #fff;
+        border-radius: var(--radius-md);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: none;
+        margin-top: var(--space-md);
+        box-shadow: 0 2px 10px var(--accent-glow);
+      }
+
+      .upload-btn:hover {
+        background: linear-gradient(135deg, var(--pink-600), var(--pink-500));
+        transform: translateY(-1px);
+        box-shadow: 0 4px 16px var(--accent-glow);
+      }
+
+      .upload-btn:active {
+        transform: translateY(0);
+      }
+
+      /* Sidebar Nav Links */
+      .sidebar-nav {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: var(--space-sm);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .sidebar-nav-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: 10px 14px;
+        border-radius: var(--radius-md);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+      }
+
+      .sidebar-nav-item:hover {
+        background: var(--accent-light);
+        color: var(--accent);
+      }
+
+      .sidebar-nav-item.active {
+        background: var(--accent-light);
+        color: var(--accent);
+      }
+
+      .sidebar-nav-icon {
+        font-size: 16px;
+        width: 20px;
+        text-align: center;
+      }
+
+      .sidebar-nav-count {
+        margin-left: auto;
+        background: var(--accent);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: var(--radius-full);
+      }
+
+      /* ============================================================
+   FEED — CENTER COLUMN
+   ============================================================ */
+      .feed {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+      }
+
+      /* Compose Box */
+      .compose-box {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: var(--space-md);
+        box-shadow: var(--shadow-sm);
+        transition: box-shadow var(--transition-fast);
+      }
+
+      .compose-box:hover {
+        box-shadow: var(--shadow-md);
+      }
+
+      .compose-row {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-sm);
+      }
+
+      .compose-textarea {
+        flex: 1;
+        resize: none;
+        min-height: 64px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+        font-size: 14px;
+        color: var(--text-primary);
+        transition: all var(--transition-fast);
+        line-height: 1.5;
+      }
+
+      .compose-textarea::placeholder {
+        color: var(--text-muted);
+      }
+
+      .compose-textarea:focus {
+        border-color: var(--pink-300);
+        box-shadow: 0 0 0 3px var(--accent-glow);
+        background: var(--bg-surface);
+      }
+
+      .compose-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin-top: var(--space-sm);
+        padding-top: var(--space-sm);
+        border-top: 1px solid var(--border);
+      }
+
+      .compose-action-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: var(--radius-full);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+      }
+
+      .compose-action-btn:hover {
+        color: var(--accent);
+        background: var(--accent-light);
+        border-color: var(--pink-200);
+        transform: scale(1.1);
+      }
+
+      /* Post Card */
+      .post-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: var(--space-md);
+        box-shadow: var(--shadow-sm);
+        transition:
+          box-shadow var(--transition-fast),
+          transform var(--transition-fast);
+        animation: fade-in-up 0.4s ease both;
+      }
+
+      .post-card:hover {
+        box-shadow: var(--shadow-md);
+      }
+
+      .post-header {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-sm);
+      }
+
+      .post-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: var(--radius-full);
+        background: linear-gradient(135deg, var(--pink-400), var(--violet-400));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        font-family: var(--font-display);
+        flex-shrink: 0;
+      }
+
+      .post-meta {
+        flex: 1;
+      }
+
+      .post-author {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .post-time {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 1px;
+      }
+
+      .post-more {
+        width: 30px;
+        height: 30px;
+        border-radius: var(--radius-full);
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all var(--transition-fast);
+      }
+
+      .post-more:hover {
+        background: var(--bg-elevated);
+        color: var(--text-primary);
+      }
+
+      .post-content {
+        font-size: 14px;
+        color: var(--text-secondary);
+        line-height: 1.65;
+        margin-bottom: var(--space-sm);
+      }
+
+      .post-content .hashtag {
+        color: var(--accent);
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .post-content .hashtag:hover {
+        text-decoration: underline;
+      }
+
+      /* Post image */
+      .post-image {
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        margin-bottom: var(--space-sm);
+        background: var(--bg-elevated);
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: var(--border-strong);
+        border: 1px dashed var(--border);
+      }
+
+      /* Service Tag in post */
+      .service-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--accent-light);
+        color: var(--pink-600);
+        border: 1px solid var(--pink-200);
+        border-radius: var(--radius-full);
+        padding: 3px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: var(--space-sm);
+      }
+
+      /* Post Actions */
+      .post-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding-top: var(--space-sm);
+        border-top: 1px solid var(--border);
+      }
+
+      .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        border-radius: var(--radius-full);
+        background: transparent;
+        border: 1px solid transparent;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+      }
+
+      .action-btn:hover {
+        background: var(--bg-elevated);
+        color: var(--text-primary);
+      }
+
+      .action-btn.like:hover,
+      .action-btn.like.active {
+        background: rgba(244, 63, 94, 0.08);
+        color: #f43f5e;
+        border-color: rgba(244, 63, 94, 0.2);
+      }
+
+      .action-btn.like.active .action-icon {
+        animation: like-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @keyframes like-pop {
+        from {
+          transform: scale(0.7);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+
+      .action-btn.share:hover {
+        background: rgba(232, 53, 127, 0.08);
+        color: var(--accent);
+        border-color: rgba(232, 53, 127, 0.2);
+      }
+
+      .action-btn.save:hover {
+        background: rgba(139, 92, 246, 0.08);
+        color: var(--violet-500);
+        border-color: rgba(139, 92, 246, 0.2);
+      }
+
+      .action-icon {
+        font-size: 14px;
+      }
+
+      .action-ml {
+        margin-left: auto;
+      }
+
+      /* Service List Cards in Feed */
+      .service-section-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: box-shadow var(--transition-fast);
+        animation: fade-in-up 0.4s ease both;
+      }
+
+      .service-section-card:hover {
+        box-shadow: var(--shadow-md);
+      }
+
+      .ssc-header {
+        padding: var(--space-md);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+      }
+
+      .ssc-platform-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+
+      .ssc-platform-icon.twitter {
+        background: rgba(29, 161, 242, 0.1);
+      }
+      .ssc-platform-icon.tiktok {
+        background: rgba(0, 0, 0, 0.06);
+      }
+      .ssc-platform-icon.instagram {
+        background: rgba(225, 48, 108, 0.1);
+      }
+      .ssc-platform-icon.iphone {
+        background: rgba(100, 100, 100, 0.08);
+      }
+
+      .ssc-title {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .ssc-subtitle {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 1px;
+      }
+
+      .ssc-body {
+        padding: var(--space-md);
+      }
+
+      .service-category {
+        margin-bottom: var(--space-md);
+      }
+
+      .service-cat-label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .service-cat-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .price-pills-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .price-pill {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 8px 12px;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        min-width: 72px;
+      }
+
+      .price-pill:hover {
+        border-color: var(--pink-300);
+        background: var(--accent-light);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .price-pill.selected {
+        border-color: var(--accent);
+        background: var(--accent-light);
+        box-shadow: 0 0 0 2px var(--accent-glow);
+      }
+
+      .pp-qty {
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .pp-price {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 2px;
+        font-weight: 500;
+      }
+
+      /* IMEI special card */
+      .imei-card {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 14px 16px;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-sm);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        margin-bottom: var(--space-sm);
+      }
+
+      .imei-card:hover {
+        border-color: var(--pink-300);
+        background: var(--accent-light);
+        transform: translateX(4px);
+      }
+
+      .imei-card:last-child {
+        margin-bottom: 0;
+      }
+
+      .imei-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--radius-md);
+        background: linear-gradient(135deg, var(--pink-400), var(--violet-400));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px var(--accent-glow);
+      }
+
+      .imei-info {
+        flex: 1;
+      }
+
+      .imei-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .imei-meta {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .imei-price {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+
+      /* ============================================================
+   COMMENTS SECTION
+   ============================================================ */
+      .comments-section {
+        border-top: 1px solid var(--border);
+        padding-top: var(--space-sm);
+        margin-top: var(--space-sm);
+        display: none;
+      }
+
+      .comments-section.open {
+        display: block;
+      }
+
+      .comment {
+        display: flex;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-sm);
+      }
+
+      .comment-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: var(--radius-full);
+        background: linear-gradient(135deg, var(--pink-300), var(--violet-400));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: #fff;
+        flex-shrink: 0;
+      }
+
+      .comment-bubble {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 4px var(--radius-md) var(--radius-md) var(--radius-md);
+        padding: 8px 12px;
+        flex: 1;
+      }
+
+      .comment-author {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+      .comment-text {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-top: 2px;
+        line-height: 1.5;
+      }
+
+      .comment-input-row {
+        display: flex;
+        gap: var(--space-sm);
+        align-items: center;
+        margin-top: var(--space-sm);
+      }
+
+      .comment-input {
+        flex: 1;
+        height: 34px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-full);
+        padding: 0 14px;
+        font-size: 12px;
+        color: var(--text-primary);
+        transition: all var(--transition-fast);
+      }
+
+      .comment-input:focus {
+        border-color: var(--pink-300);
+        box-shadow: 0 0 0 3px var(--accent-glow);
+      }
+
+      .comment-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      /* ============================================================
+   SIDEBAR RIGHT
+   ============================================================ */
+      .sidebar-right {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        position: sticky;
+        top: calc(var(--navbar-h) + 16px);
+      }
+
+      .widget {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: var(--space-md);
+        box-shadow: var(--shadow-sm);
+        transition: box-shadow var(--transition-fast);
+      }
+
+      .widget:hover {
+        box-shadow: var(--shadow-md);
+      }
+
+      .widget-title {
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: var(--space-md);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+      }
+
+      .widget-title-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: var(--radius-sm);
+        background: var(--accent-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+
+      /* Trending */
+      .trend-item {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-sm);
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+      }
+
+      .trend-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .trend-item:first-child {
+        padding-top: 0;
+      }
+
+      .trend-item:hover .trend-name {
+        color: var(--accent);
+      }
+
+      .trend-num {
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--border-strong);
+        width: 20px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .trend-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-primary);
+        transition: color var(--transition-fast);
+      }
+
+      .trend-count {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      /* Notification Panel */
+      .notif-item {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-sm);
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+      }
+
+      .notif-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .notif-item:first-child {
+        padding-top: 0;
+      }
+      .notif-item:hover {
+        transform: translateX(3px);
+      }
+
+      .notif-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: var(--radius-full);
+        background: var(--accent);
+        margin-top: 5px;
+        flex-shrink: 0;
+        animation: pulse-dot 2s ease-in-out infinite;
+      }
+
+      .notif-dot.read {
+        background: var(--border-strong);
+        animation: none;
+      }
+
+      .notif-text {
+        font-size: 12px;
+        color: var(--text-secondary);
+        line-height: 1.5;
+      }
+
+      .notif-text strong {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .notif-time {
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-top: 3px;
+      }
+
+      /* Suggested Users */
+      .suggest-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .suggest-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .suggest-item:first-child {
+        padding-top: 0;
+      }
+
+      .suggest-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-full);
+        background: linear-gradient(135deg, var(--pink-400), var(--violet-400));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        flex-shrink: 0;
+      }
+
+      .suggest-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .suggest-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .suggest-handle {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .follow-btn {
+        padding: 5px 12px;
+        border-radius: var(--radius-full);
+        background: var(--accent-light);
+        border: 1px solid var(--pink-200);
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        white-space: nowrap;
+      }
+
+      .follow-btn:hover {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+
+      .follow-btn.following {
+        background: transparent;
+        border-color: var(--border);
+        color: var(--text-muted);
+      }
+
+      /* ============================================================
+   CHAT / MESSAGING SECTION
+   ============================================================ */
+      .chat-section {
+        padding: var(--space-2xl) var(--space-lg);
+        background: var(--bg-elevated);
+      }
+
+      .chat-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        box-shadow: var(--shadow-xl);
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        height: 500px;
+      }
+
+      .chat-list {
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+
+      .chat-list-header {
+        padding: var(--space-md);
+        border-bottom: 1px solid var(--border);
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-primary);
+        flex-shrink: 0;
+      }
+
+      .chat-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: 12px var(--space-md);
+        cursor: pointer;
+        transition: background var(--transition-fast);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .chat-item:hover {
+        background: var(--bg-elevated);
+      }
+      .chat-item.active {
+        background: var(--accent-light);
+      }
+
+      .chat-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--radius-full);
+        background: linear-gradient(135deg, var(--pink-400), var(--violet-400));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        flex-shrink: 0;
+        position: relative;
+      }
+
+      .chat-online {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 10px;
+        height: 10px;
+        border-radius: var(--radius-full);
+        background: #22c55e;
+        border: 2px solid var(--bg-surface);
+      }
+
+      .chat-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .chat-preview {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 1px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .chat-time {
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-left: auto;
+        align-self: flex-start;
+        flex-shrink: 0;
+      }
+
+      /* Chat Window */
+      .chat-window {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .chat-window-header {
+        padding: var(--space-md);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        flex-shrink: 0;
+      }
+
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: var(--space-md);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+      }
+
+      .message {
+        display: flex;
+        gap: var(--space-sm);
+        max-width: 80%;
+      }
+
+      .message.self {
+        align-self: flex-end;
+        flex-direction: row-reverse;
+      }
+
+      .msg-bubble {
+        padding: 10px 14px;
+        border-radius: 4px var(--radius-md) var(--radius-md) var(--radius-md);
+        font-size: 13px;
+        line-height: 1.5;
+        max-width: 320px;
+        word-break: break-word;
+      }
+
+      .message.self .msg-bubble {
+        background: linear-gradient(135deg, var(--pink-500), var(--pink-400));
+        color: #fff;
+        border-radius: var(--radius-md) 4px var(--radius-md) var(--radius-md);
+      }
+
+      .message:not(.self) .msg-bubble {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+      }
+
+      .chat-input-area {
+        padding: var(--space-sm) var(--space-md);
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        flex-shrink: 0;
+      }
+
+      .chat-input {
+        flex: 1;
+        height: 38px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-full);
+        padding: 0 14px;
+        font-size: 13px;
+        color: var(--text-primary);
+        transition: all var(--transition-fast);
+      }
+
+      .chat-input:focus {
+        border-color: var(--pink-300);
+        box-shadow: 0 0 0 3px var(--accent-glow);
+      }
+
+      .chat-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .chat-send-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--radius-full);
+        background: linear-gradient(135deg, var(--pink-500), var(--pink-400));
+        border: none;
+        color: #fff;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        box-shadow: 0 2px 8px var(--accent-glow);
+      }
+
+      .chat-send-btn:hover {
+        transform: scale(1.08);
+        box-shadow: 0 4px 12px var(--accent-glow);
+      }
+
+      /* ============================================================
+   SETTINGS / PROFILE SECTION
+   ============================================================ */
+      .settings-section {
+        padding: var(--space-2xl) var(--space-lg);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .settings-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: var(--space-md);
+      }
+
+      .settings-header {
+        padding: var(--space-md);
+        border-bottom: 1px solid var(--border);
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+      }
+
+      .settings-body {
+        padding: var(--space-md);
+      }
+
+      .form-group {
+        margin-bottom: var(--space-md);
+      }
+
+      .form-group:last-child {
+        margin-bottom: 0;
+      }
+
+      .form-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+
+      .form-input {
+        width: 100%;
+        height: 42px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0 14px;
+        font-size: 14px;
+        color: var(--text-primary);
+        transition: all var(--transition-fast);
+      }
+
+      .form-input:focus {
+        border-color: var(--pink-300);
+        box-shadow: 0 0 0 3px var(--accent-glow);
+        background: var(--bg-surface);
+      }
+
+      .form-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .form-textarea {
+        width: 100%;
+        min-height: 100px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+        font-size: 14px;
+        color: var(--text-primary);
+        transition: all var(--transition-fast);
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      .form-textarea:focus {
+        border-color: var(--pink-300);
+        box-shadow: 0 0 0 3px var(--accent-glow);
+        background: var(--bg-surface);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .toggle-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .toggle-label {
+        font-size: 14px;
+        color: var(--text-primary);
+      }
+      .toggle-desc {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .toggle {
+        position: relative;
+        width: 42px;
+        height: 24px;
+        flex-shrink: 0;
+      }
+
+      .toggle input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .toggle-slider {
+        position: absolute;
+        inset: 0;
+        background: var(--border-strong);
+        border-radius: var(--radius-full);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+      }
+
+      .toggle-slider::before {
+        content: "";
+        position: absolute;
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        top: 3px;
+        border-radius: var(--radius-full);
+        background: #fff;
+        transition: all var(--transition-fast);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .toggle input:checked + .toggle-slider {
+        background: var(--accent);
+      }
+      .toggle input:checked + .toggle-slider::before {
+        transform: translateX(18px);
+      }
+
+      /* ============================================================
+   LOGIN / REGISTER MODAL
+   ============================================================ */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(6px);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-md);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity var(--transition-normal),
+          visibility var(--transition-normal);
+      }
+
+      .modal-overlay.open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: var(--space-xl);
+        width: 100%;
+        max-width: 420px;
+        box-shadow: var(--shadow-xl);
+        transform: translateY(20px) scale(0.97);
+        transition: transform var(--transition-normal);
+      }
+
+      .modal-overlay.open .modal {
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-logo {
+        text-align: center;
+        margin-bottom: var(--space-lg);
+      }
+
+      .modal-logo-mark {
+        width: 56px;
+        height: 56px;
+        border-radius: var(--radius-lg);
+        background: linear-gradient(135deg, var(--pink-500), var(--violet-400));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        margin: 0 auto var(--space-sm);
+        box-shadow: 0 4px 20px var(--accent-glow);
+      }
+
+      .modal-title {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .modal-subtitle {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .modal .form-group {
+        margin-bottom: var(--space-md);
+      }
+
+      .modal-divider {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin: var(--space-md) 0;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .modal-divider::before,
+      .modal-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .modal-social-btns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-md);
+      }
+
+      .social-login-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-sm);
+        height: 42px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+      }
+
+      .social-login-btn:hover {
+        border-color: var(--pink-300);
+        background: var(--accent-light);
+        color: var(--accent);
+      }
+
+      .modal-footer {
+        text-align: center;
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: var(--space-md);
+      }
+
+      .modal-footer a {
+        color: var(--accent);
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .modal-footer a:hover {
+        text-decoration: underline;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: var(--space-md);
+        right: var(--space-md);
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-full);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+      }
+
+      .modal-close:hover {
+        background: var(--accent-light);
+        color: var(--accent);
+      }
+
+      /* ============================================================
+   FOOTER
+   ============================================================ */
+      .footer {
+        background: var(--bg-surface);
+        border-top: 1px solid var(--border);
+        padding: var(--space-2xl) var(--space-lg) var(--space-lg);
+      }
+
+      .footer-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: var(--space-xl);
+        margin-bottom: var(--space-xl);
+      }
+
+      .footer-brand {
+      }
+
+      .footer-brand-logo {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-md);
+      }
+
+      .footer-brand-text {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--pink-500), var(--violet-400));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .footer-desc {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.7;
+        max-width: 280px;
+        margin-bottom: var(--space-md);
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: var(--space-sm);
+      }
+
+      .footer-social {
+        width: 34px;
+        height: 34px;
+        border-radius: var(--radius-md);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+      }
+
+      .footer-social:hover {
+        background: var(--accent-light);
+        border-color: var(--pink-200);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .footer-col-title {
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: var(--space-md);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .footer-link {
+        font-size: 13px;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: color var(--transition-fast);
+      }
+
+      .footer-link:hover {
+        color: var(--accent);
+      }
+
+      .footer-bottom {
+        padding-top: var(--space-lg);
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-md);
+        flex-wrap: wrap;
+      }
+
+      .footer-copy {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .footer-bottom-links {
+        display: flex;
+        gap: var(--space-md);
+      }
+
+      /* ============================================================
+   SERVICES GRID (second main section)
+   ============================================================ */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: var(--space-md);
+      }
+
+      .svc-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: all var(--transition-normal);
+        cursor: pointer;
+      }
+
+      .svc-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-xl);
+        border-color: var(--pink-300);
+      }
+
+      .svc-card-header {
+        padding: var(--space-md);
+        background: linear-gradient(
+          135deg,
+          var(--pink-50, #fff0f5),
+          var(--bg-elevated)
+        );
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+      }
+
+      [data-theme="dark"] .svc-card-header {
+        background: linear-gradient(
+          135deg,
+          rgba(232, 53, 127, 0.1),
+          var(--bg-elevated)
+        );
+      }
+
+      .svc-platform {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        box-shadow: var(--shadow-sm);
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+      }
+
+      .svc-card-body {
+        padding: var(--space-md);
+      }
+
+      .svc-name {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .svc-tagline {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .svc-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: var(--space-sm);
+      }
+
+      .svc-feat {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-full);
+        padding: 3px 10px;
+        font-size: 11px;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .svc-cta {
+        margin-top: var(--space-md);
+        padding-top: var(--space-md);
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .svc-price-range {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .svc-price-range strong {
+        font-family: var(--font-display);
+        font-size: 16px;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      /* ============================================================
+   RESPONSIVE DESIGN
+   ============================================================ */
+
+      /* Tablet: ≤ 1024px */
+      @media (max-width: 1024px) {
+        .main-layout {
+          grid-template-columns: 220px 1fr;
+        }
+        .sidebar-right {
+          display: none;
+        }
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: var(--space-xl);
+        }
+        .hero-visual {
+          display: none;
+        }
+        .hero-title {
+          font-size: clamp(30px, 5vw, 48px);
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      /* Mobile: ≤ 768px */
+      @media (max-width: 768px) {
+        :root {
+          --navbar-h: 56px;
+        }
+
+        .nav-menu,
+        .nav-search,
+        .notif-btn {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .nav-actions .btn-ghost,
+        .nav-actions .btn-primary {
+          display: none;
+        }
+
+        .main-layout {
+          grid-template-columns: 1fr;
+          padding: 0 var(--space-md) var(--space-xl);
+        }
+
+        .sidebar-left {
+          display: none;
+        }
+
+        .hero-inner {
+          padding: var(--space-xl) var(--space-md);
+        }
+        .hero-stats {
+          gap: var(--space-lg);
+        }
+
+        .stories-section {
+          padding: var(--space-md) var(--space-md) 0;
+        }
+
+        .chat-container {
+          grid-template-columns: 1fr;
+          height: 520px;
+        }
+        .chat-list {
+          display: none;
+        }
+
+        .settings-section {
+          padding: var(--space-lg) var(--space-md);
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: var(--space-lg);
+        }
+        .footer-desc {
+          max-width: 100%;
+        }
+
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section {
+          padding: var(--space-xl) var(--space-md);
+        }
+      }
+
+      /* Small Mobile: ≤ 480px */
+      @media (max-width: 480px) {
+        .hero-title {
+          font-size: 26px;
+        }
+        .hero-actions {
+          flex-direction: column;
+        }
+        .hero-actions .btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .hero-stats {
+          gap: var(--space-md);
+        }
+        .hero-stat-value {
+          font-size: 20px;
+        }
+        .modal {
+          padding: var(--space-lg);
+        }
+        .modal-social-btns {
+          grid-template-columns: 1fr;
+        }
+        .price-pills-row {
+          gap: 4px;
+        }
+        .price-pill {
+          min-width: 60px;
+          padding: 6px 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============================================================
+     LOADING SCREEN
+     ============================================================ -->
+    <div id="loading-screen">
+      <div class="loader-logo">✿ Ascmimosa</div>
+      <div class="loader-bar"></div>
+    </div>
+
+    <!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+    <nav class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-mark">✿</div>
+          <span class="nav-logo-text">Ascmimosa</span>
+        </a>
+
+        <div class="nav-menu">
+          <a href="#layanan" class="nav-link active">Layanan</a>
+          <a href="#beranda" class="nav-link">Beranda</a>
+          <a href="#harga" class="nav-link">Harga</a>
+          <a href="#chat" class="nav-link">Pesan</a>
+          <a href="#tentang" class="nav-link">Tentang</a>
+        </div>
+
+        <div class="nav-search">
+          <span class="nav-search-icon">🔍</span>
+          <input
+            class="nav-search-input"
+            type="text"
+            placeholder="Cari layanan..."
+          />
+        </div>
+
+        <div class="nav-actions">
+          <button class="notif-btn" onclick="toggleNotif()" title="Notifikasi">
+            🔔
+            <span class="notif-badge">5</span>
+          </button>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            onclick="toggleTheme()"
+            title="Ganti tema"
+          >
+            🌙
+          </button>
+          <button class="btn btn-ghost" onclick="openModal('login')">
+            Masuk
+          </button>
+          <button class="btn btn-primary" onclick="openModal('register')">
+            Daftar
+          </button>
+        </div>
+
+        <button
+          class="hamburger"
+          id="hamburger"
+          onclick="toggleMobileNav()"
+          aria-label="Menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#layanan" class="nav-link" onclick="toggleMobileNav()"
+        >Layanan</a
+      >
+      <a href="#beranda" class="nav-link" onclick="toggleMobileNav()"
+        >Beranda</a
+      >
+      <a href="#harga" class="nav-link" onclick="toggleMobileNav()">Harga</a>
+      <a href="#chat" class="nav-link" onclick="toggleMobileNav()">Pesan</a>
+      <a href="#tentang" class="nav-link" onclick="toggleMobileNav()"
+        >Tentang</a
+      >
+      <div class="mobile-nav-actions">
+        <button
+          class="btn btn-ghost"
+          onclick="
+            openModal('login');
+            toggleMobileNav();
+          "
+        >
+          Masuk
+        </button>
+        <button
+          class="btn btn-primary"
+          onclick="
+            openModal('register');
+            toggleMobileNav();
+          "
+        >
+          Daftar
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     HERO
+     ============================================================ -->
+    <section class="hero" id="beranda">
+      <div class="hero-bg"></div>
+      <div class="hero-blob hero-blob-1"></div>
+      <div class="hero-blob hero-blob-2"></div>
+      <div class="hero-blob hero-blob-3"></div>
+
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Platform Layanan Sosmed Terpercaya #1
+          </div>
+          <h1 class="hero-title">
+            Tingkatkan <span class="gradient-text">Engagement</span><br />
+            Media Sosialmu
+          </h1>
+          <p class="hero-desc">
+            Ascmimosa hadir dengan layanan followers, likes, views, dan lebih —
+            untuk Twitter, TikTok, Instagram. Cepat, aman, dan terpercaya.
+          </p>
+          <div class="hero-actions">
+            <button
+              class="btn btn-primary btn-lg"
+              onclick="
+                document
+                  .getElementById('layanan')
+                  .scrollIntoView({ behavior: 'smooth' })
+              "
+            >
+              🚀 Lihat Layanan
+            </button>
+            <button
+              class="btn btn-ghost btn-lg"
+              onclick="openModal('register')"
+            >
+              ✨ Daftar Gratis
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-value">50K+</div>
+              <div class="hero-stat-label">Pelanggan Aktif</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">99%</div>
+              <div class="hero-stat-label">Kepuasan</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">24/7</div>
+              <div class="hero-stat-label">Support</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="floating-card floating-card-main float-card">
+            <div class="fc-header">
+              <div class="fc-avatar">A</div>
+              <div>
+                <div class="fc-name">@ascmimosa</div>
+                <div class="fc-sub">Verified Store ✓</div>
+              </div>
+            </div>
+            <div class="fc-metric">
+              <span class="fc-metric-value">+2.4K</span>
+              <span class="fc-metric-label">followers hari ini</span>
+            </div>
+            <div class="fc-bar-wrap">
+              <div class="fc-bar" style="width: 78%"></div>
+            </div>
+          </div>
+          <div class="floating-card floating-card-stat">
+            <div class="fc-metric">
+              <span class="fc-metric-value">5.2K</span>
+            </div>
+            <div class="fc-metric-label">Likes Terkirim</div>
+            <div class="fc-bar-wrap">
+              <div class="fc-bar" style="width: 65%"></div>
+            </div>
+          </div>
+          <div class="floating-card floating-card-badge">
+            <div class="fc-platform">🏆 Top Seller</div>
+            <div
+              style="font-size: 11px; color: var(--text-muted); margin-top: 6px"
+            >
+              Rating 5.0 ⭐
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     STORIES / HIGHLIGHTS
+     ============================================================ -->
+    <div class="stories-section" id="layanan">
+      <div class="stories-row">
+        <div class="story-item">
+          <div class="story-ring">
+            <div class="story-avatar">🐦</div>
+          </div>
+          <span class="story-label">Twitter</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring">
+            <div class="story-avatar">🎵</div>
+          </div>
+          <span class="story-label">TikTok</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring">
+            <div class="story-avatar">📸</div>
+          </div>
+          <span class="story-label">Instagram</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring seen">
+            <div class="story-avatar">📱</div>
+          </div>
+          <span class="story-label">IMEI</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring">
+            <div class="story-avatar">❤️</div>
+          </div>
+          <span class="story-label">Likes</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring">
+            <div class="story-avatar">👥</div>
+          </div>
+          <span class="story-label">Followers</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring">
+            <div class="story-avatar">🔴</div>
+          </div>
+          <span class="story-label">Live</span>
+        </div>
+        <div class="story-item">
+          <div class="story-ring">
+            <div class="story-avatar">💬</div>
+          </div>
+          <span class="story-label">Komentar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     MAIN LAYOUT
+     ============================================================ -->
+    <div class="main-layout" id="harga">
+      <!-- Sidebar Left -->
+      <aside class="sidebar-left">
+        <div class="profile-card">
+          <div class="profile-cover">
+            <div class="profile-cover-pattern"></div>
+          </div>
+          <div class="profile-body">
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar">A</div>
+              <div class="profile-online"></div>
+            </div>
+            <div class="profile-name">Ascmimosa Store</div>
+            <div class="profile-handle">@ascmimosa · Verified ✓</div>
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <div class="profile-stat-value">482</div>
+                <div class="profile-stat-label">Layanan</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-value">50K</div>
+                <div class="profile-stat-label">Pelanggan</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-value">5.0⭐</div>
+                <div class="profile-stat-label">Rating</div>
+              </div>
+            </div>
+            <button class="upload-btn">📤 Upload Foto/Video</button>
+          </div>
+        </div>
+
+        <div class="sidebar-nav">
+          <div class="sidebar-nav-item active">
+            <span class="sidebar-nav-icon">🏠</span> Beranda
+          </div>
+          <div class="sidebar-nav-item">
+            <span class="sidebar-nav-icon">🐦</span> Twitter/X
+          </div>
+          <div class="sidebar-nav-item">
+            <span class="sidebar-nav-icon">🎵</span> TikTok
+            <span class="sidebar-nav-count">6</span>
+          </div>
+          <div class="sidebar-nav-item">
+            <span class="sidebar-nav-icon">📸</span> Instagram
+          </div>
+          <div class="sidebar-nav-item">
+            <span class="sidebar-nav-icon">📱</span> Unblock IMEI
+          </div>
+          <div class="sidebar-nav-item">
+            <span class="sidebar-nav-icon">💬</span> Pesan
+            <span class="sidebar-nav-count">3</span>
+          </div>
+          <div class="sidebar-nav-item">
+            <span class="sidebar-nav-icon">⚙️</span> Pengaturan
+          </div>
+        </div>
+      </aside>
+
+      <!-- Feed / Center -->
+      <main class="feed">
+        <!-- Compose -->
+        <div class="compose-box">
+          <div class="compose-row">
+            <div
+              class="fc-avatar"
+              style="width: 42px; height: 42px; font-size: 16px"
+            >
+              A
+            </div>
+            <textarea
+              class="compose-textarea"
+              placeholder="Ada yang ingin ditanyakan soal layanan? Tulis disini..."
+            ></textarea>
+          </div>
+          <div class="compose-actions">
+            <button class="compose-action-btn" title="Foto">📷</button>
+            <button class="compose-action-btn" title="Video">🎥</button>
+            <button class="compose-action-btn" title="GIF">🎞️</button>
+            <button class="compose-action-btn" title="Emoji">😊</button>
+            <button
+              class="btn btn-primary"
+              style="margin-left: auto; padding: 7px 18px; font-size: 13px"
+            >
+              Kirim
+            </button>
+          </div>
+        </div>
+
+        <!-- POST: Twitter -->
+        <div class="service-section-card">
+          <div class="ssc-header">
+            <div class="ssc-platform-icon twitter">🐦</div>
+            <div>
+              <div class="ssc-title">Layanan Twitter (X) Indo/Mix</div>
+              <div class="ssc-subtitle">
+                Followers · Likes · Retweets · Favorits · Live Stream
+              </div>
+            </div>
+            <span class="service-tag" style="margin-left: auto"
+              >🔥 Populer</span
+            >
+          </div>
+          <div class="ssc-body">
+            <div class="service-category">
+              <div class="service-cat-label">👥 Followers</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">100F</span
+                  ><span class="pp-price">Rp 20K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">200F</span
+                  ><span class="pp-price">Rp 35K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">300F</span
+                  ><span class="pp-price">Rp 45K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">400F</span
+                  ><span class="pp-price">Rp 55K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500F</span
+                  ><span class="pp-price">Rp 70K</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-category">
+              <div class="service-cat-label">❤️ Likes</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">100L</span
+                  ><span class="pp-price">Rp 10K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">200L</span
+                  ><span class="pp-price">Rp 20K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">300L</span
+                  ><span class="pp-price">Rp 30K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">400L</span
+                  ><span class="pp-price">Rp 40K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500L</span
+                  ><span class="pp-price">Rp 50K</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-category">
+              <div class="service-cat-label">🔁 Retweets</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">100R</span
+                  ><span class="pp-price">Rp 15K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">200R</span
+                  ><span class="pp-price">Rp 25K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">300R</span
+                  ><span class="pp-price">Rp 35K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">400R</span
+                  ><span class="pp-price">Rp 45K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500R</span
+                  ><span class="pp-price">Rp 55K</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-category">
+              <div class="service-cat-label">🔖 Favorits</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">100F</span
+                  ><span class="pp-price">Rp 7K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">200F</span
+                  ><span class="pp-price">Rp 14K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">300F</span
+                  ><span class="pp-price">Rp 21K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">400F</span
+                  ><span class="pp-price">Rp 25K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500F</span
+                  ><span class="pp-price">Rp 30K</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-category">
+              <div class="service-cat-label">🔴 Live Stream</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">100V</span
+                  ><span class="pp-price">Rp 35K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">200V</span
+                  ><span class="pp-price">Rp 70K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">300V</span
+                  ><span class="pp-price">Rp 100K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">400V</span
+                  ><span class="pp-price">Rp 120K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500V</span
+                  ><span class="pp-price">Rp 150K</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POST: TikTok -->
+        <div class="service-section-card">
+          <div class="ssc-header">
+            <div class="ssc-platform-icon tiktok">🎵</div>
+            <div>
+              <div class="ssc-title">Layanan TikTok Indo/Mix</div>
+              <div class="ssc-subtitle">
+                Followers · Likes · Views · Comments · Share · Live
+              </div>
+            </div>
+            <span class="service-tag" style="margin-left: auto">⚡ Cepat</span>
+          </div>
+          <div class="ssc-body">
+            <div class="service-category">
+              <div class="service-cat-label">👥 Followers</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">100F</span
+                  ><span class="pp-price">Rp 5K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">200F</span
+                  ><span class="pp-price">Rp 8K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">300F</span
+                  ><span class="pp-price">Rp 12K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">400F</span
+                  ><span class="pp-price">Rp 16K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500F</span
+                  ><span class="pp-price">Rp 20K</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-category">
+              <div class="service-cat-label">❤️ Likes</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">100L</span
+                  ><span class="pp-price">Rp 2K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">200L</span
+                  ><span class="pp-price">Rp 3K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">300L</span
+                  ><span class="pp-price">Rp 5K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">400L</span
+                  ><span class="pp-price">Rp 7K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500L</span
+                  ><span class="pp-price">Rp 9K</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-category">
+              <div class="service-cat-label">▶️ Views Video</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500V</span
+                  ><span class="pp-price">Rp 4K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">1000V</span
+                  ><span class="pp-price">Rp 7K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">2000V</span
+                  ><span class="pp-price">Rp 12K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">3000V</span
+                  ><span class="pp-price">Rp 15K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">5000V</span
+                  ><span class="pp-price">Rp 25K</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-category">
+              <div class="service-cat-label">💬 Comments</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">10C</span
+                  ><span class="pp-price">Rp 70K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">20C</span
+                  ><span class="pp-price">Rp 120K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">30C</span
+                  ><span class="pp-price">Rp 190K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">40C</span
+                  ><span class="pp-price">Rp 250K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">50C</span
+                  ><span class="pp-price">Rp 330K</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-category">
+              <div class="service-cat-label">📤 Share (FYP)</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">100S</span
+                  ><span class="pp-price">Rp 7K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">200S</span
+                  ><span class="pp-price">Rp 14K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">300S</span
+                  ><span class="pp-price">Rp 21K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">400S</span
+                  ><span class="pp-price">Rp 25K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500S</span
+                  ><span class="pp-price">Rp 30K</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-category">
+              <div class="service-cat-label">🔴 Live Stream</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">100V</span
+                  ><span class="pp-price">Rp 50K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">200V</span
+                  ><span class="pp-price">Rp 90K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">300V</span
+                  ><span class="pp-price">Rp 130K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">400V</span
+                  ><span class="pp-price">Rp 180K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500V</span
+                  ><span class="pp-price">Rp 210K</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POST: Instagram -->
+        <div class="service-section-card">
+          <div class="ssc-header">
+            <div class="ssc-platform-icon instagram">📸</div>
+            <div>
+              <div class="ssc-title">Layanan Instagram Mix</div>
+              <div class="ssc-subtitle">Followers · Likes</div>
+            </div>
+          </div>
+          <div class="ssc-body">
+            <div class="service-category">
+              <div class="service-cat-label">👥 Followers</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">100F</span
+                  ><span class="pp-price">Rp 4K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">200F</span
+                  ><span class="pp-price">Rp 8K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">300F</span
+                  ><span class="pp-price">Rp 10K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">400F</span
+                  ><span class="pp-price">Rp 12K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500F</span
+                  ><span class="pp-price">Rp 15K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">1000F</span
+                  ><span class="pp-price">Rp 30K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">2000F</span
+                  ><span class="pp-price">Rp 45K</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-category">
+              <div class="service-cat-label">❤️ Likes</div>
+              <div class="price-pills-row">
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">100L</span
+                  ><span class="pp-price">Rp 2K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">200L</span
+                  ><span class="pp-price">Rp 3K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">300L</span
+                  ><span class="pp-price">Rp 4K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">400L</span
+                  ><span class="pp-price">Rp 5K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">500L</span
+                  ><span class="pp-price">Rp 6K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">1000L</span
+                  ><span class="pp-price">Rp 10K</span>
+                </div>
+                <div class="price-pill" onclick="togglePill(this)">
+                  <span class="pp-qty">2000L</span
+                  ><span class="pp-price">Rp 15K</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POST: IMEI -->
+        <div class="service-section-card">
+          <div class="ssc-header">
+            <div class="ssc-platform-icon iphone">📱</div>
+            <div>
+              <div class="ssc-title">Unblock IMEI iPhone</div>
+              <div class="ssc-subtitle">Layanan unblock resmi & terpercaya</div>
+            </div>
+          </div>
+          <div class="ssc-body">
+            <div
+              class="imei-card"
+              onclick="this.style.borderColor = 'var(--accent)'"
+            >
+              <div class="imei-icon">⏱️</div>
+              <div class="imei-info">
+                <div class="imei-title">Unblock IMEI 3 Bulan</div>
+                <div class="imei-meta">⏳ Proses 1–24 Jam</div>
+              </div>
+              <div class="imei-price">Rp 275K</div>
+            </div>
+            <div
+              class="imei-card"
+              onclick="this.style.borderColor = 'var(--accent)'"
+            >
+              <div class="imei-icon">🔓</div>
+              <div class="imei-info">
+                <div class="imei-title">Unblock IMEI Permanen</div>
+                <div class="imei-meta">⏳ Proses 3–10 Hari</div>
+              </div>
+              <div class="imei-price">Mulai 1,6Jt</div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Sidebar Right -->
+      <aside class="sidebar-right">
+        <!-- Notifications -->
+        <div class="widget" id="notifPanel">
+          <div class="widget-title">
+            <div class="widget-title-icon">🔔</div>
+            Notifikasi
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot"></div>
+            <div>
+              <div class="notif-text">
+                <strong>Pesanan #1024</strong> berhasil diproses — 200 Followers
+                Twitter
+              </div>
+              <div class="notif-time">2 menit lalu</div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot"></div>
+            <div>
+              <div class="notif-text">
+                <strong>Promo!</strong> Diskon 20% untuk layanan TikTok hari ini
+              </div>
+              <div class="notif-time">1 jam lalu</div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot read"></div>
+            <div>
+              <div class="notif-text">
+                <strong>Saldo</strong> Rp 500.000 berhasil ditambahkan
+              </div>
+              <div class="notif-time">3 jam lalu</div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot read"></div>
+            <div>
+              <div class="notif-text">
+                Selamat datang di <strong>Ascmimosa</strong>! 🎉
+              </div>
+              <div class="notif-time">1 hari lalu</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trending -->
+        <div class="widget">
+          <div class="widget-title">
+            <div class="widget-title-icon">🔥</div>
+            Trending
+          </div>
+          <div class="trend-item">
+            <div class="trend-num">1</div>
+            <div>
+              <div class="trend-name">#FollowersInstagram</div>
+              <div class="trend-count">12.4K pembicaraan</div>
+            </div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-num">2</div>
+            <div>
+              <div class="trend-name">#TikTokViews</div>
+              <div class="trend-count">8.2K pembicaraan</div>
+            </div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-num">3</div>
+            <div>
+              <div class="trend-name">#TwitterFollowers</div>
+              <div class="trend-count">6.5K pembicaraan</div>
+            </div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-num">4</div>
+            <div>
+              <div class="trend-name">#UnblockIMEI</div>
+              <div class="trend-count">3.1K pembicaraan</div>
+            </div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-num">5</div>
+            <div>
+              <div class="trend-name">#Ascmimosa</div>
+              <div class="trend-count">1.9K pembicaraan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggested -->
+        <div class="widget">
+          <div class="widget-title">
+            <div class="widget-title-icon">👥</div>
+            Pelanggan Terbaru
+          </div>
+          <div class="suggest-item">
+            <div class="suggest-avatar">RN</div>
+            <div class="suggest-info">
+              <div class="suggest-name">Rina Novita</div>
+              <div class="suggest-handle">@rina_official</div>
+            </div>
+            <button class="follow-btn" onclick="toggleFollow(this)">
+              Follow
+            </button>
+          </div>
+          <div class="suggest-item">
+            <div class="suggest-avatar">BD</div>
+            <div class="suggest-info">
+              <div class="suggest-name">Budi Darmawan</div>
+              <div class="suggest-handle">@budi_d</div>
+            </div>
+            <button class="follow-btn following" onclick="toggleFollow(this)">
+              Mengikuti
+            </button>
+          </div>
+          <div class="suggest-item">
+            <div class="suggest-avatar">SL</div>
+            <div class="suggest-info">
+              <div class="suggest-name">Siti Lestari</div>
+              <div class="suggest-handle">@siti_les</div>
+            </div>
+            <button class="follow-btn" onclick="toggleFollow(this)">
+              Follow
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ============================================================
+     CHAT SECTION
+     ============================================================ -->
+    <section class="chat-section" id="chat">
+      <div
+        class="section-header"
+        style="
+          max-width: 600px;
+          margin: 0 auto var(--space-xl);
+          text-align: center;
+        "
+      >
+        <div class="section-tag">💬 Pesan</div>
+        <h2 class="section-title">Hubungi Kami</h2>
+        <p class="section-desc">
+          Tanya langsung ke admin kami yang siap membantu 24/7
+        </p>
+      </div>
+
+      <div class="chat-container">
+        <div class="chat-list">
+          <div class="chat-list-header">Percakapan</div>
+          <div class="chat-item active">
+            <div class="chat-avatar">
+              A
+              <div class="chat-online"></div>
+            </div>
+            <div style="flex: 1; min-width: 0">
+              <div class="chat-name">Admin Ascmimosa</div>
+              <div class="chat-preview">Halo! Ada yang bisa kami bantu?</div>
+            </div>
+            <div class="chat-time">Skrg</div>
+          </div>
+          <div class="chat-item">
+            <div
+              class="chat-avatar"
+              style="background: linear-gradient(135deg, #f59e0b, #ef4444)"
+            >
+              S
+            </div>
+            <div style="flex: 1; min-width: 0">
+              <div class="chat-name">Support Bot</div>
+              <div class="chat-preview">Proses pesanan selesai ✓</div>
+            </div>
+            <div class="chat-time">1j</div>
+          </div>
+        </div>
+
+        <div class="chat-window">
+          <div class="chat-window-header">
+            <div
+              class="fc-avatar"
+              style="width: 36px; height: 36px; font-size: 14px"
+            >
+              A
+            </div>
+            <div>
+              <div
+                style="
+                  font-size: 14px;
+                  font-weight: 600;
+                  color: var(--text-primary);
+                "
+              >
+                Admin Ascmimosa
+              </div>
+              <div style="font-size: 11px; color: #22c55e">● Online</div>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <div class="message">
+              <div
+                class="fc-avatar"
+                style="
+                  width: 30px;
+                  height: 30px;
+                  font-size: 12px;
+                  flex-shrink: 0;
+                "
+              >
+                A
+              </div>
+              <div class="msg-bubble">
+                Halo! Selamat datang di Ascmimosa 🌸 Ada yang bisa kami bantu?
+              </div>
+            </div>
+            <div class="message self">
+              <div class="msg-bubble">
+                Halo, saya mau order 200 followers Twitter
+              </div>
+            </div>
+            <div class="message">
+              <div
+                class="fc-avatar"
+                style="
+                  width: 30px;
+                  height: 30px;
+                  font-size: 12px;
+                  flex-shrink: 0;
+                "
+              >
+                A
+              </div>
+              <div class="msg-bubble">
+                Siap! 200 Followers Twitter = Rp 35.000. Silakan pilih paket dan
+                lakukan pembayaran ya 😊
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-area">
+            <button class="compose-action-btn" style="flex-shrink: 0">
+              😊
+            </button>
+            <input
+              class="chat-input"
+              id="chatInput"
+              type="text"
+              placeholder="Ketik pesan..."
+              onkeypress="sendChat(event)"
+            />
+            <button class="chat-send-btn" onclick="sendChatBtn()">➤</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     SETTINGS SECTION
+     ============================================================ -->
+    <div class="settings-section" id="tentang">
+      <div
+        class="section-header"
+        style="
+          text-align: left;
+          max-width: 100%;
+          margin-bottom: var(--space-lg);
+        "
+      >
+        <div class="section-tag">⚙️ Pengaturan</div>
+        <h2 class="section-title">Profil & Pengaturan</h2>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-header">👤 Informasi Profil</div>
+        <div class="settings-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nama Depan</label>
+              <input
+                class="form-input"
+                type="text"
+                placeholder="Nama depan..."
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nama Belakang</label>
+              <input
+                class="form-input"
+                type="text"
+                placeholder="Nama belakang..."
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input class="form-input" type="text" placeholder="@username" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input
+              class="form-input"
+              type="email"
+              placeholder="email@contoh.com"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bio</label>
+            <textarea
+              class="form-textarea"
+              placeholder="Tulis bio singkat..."
+            ></textarea>
+          </div>
+          <button class="btn btn-primary">💾 Simpan Perubahan</button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-header">🔔 Preferensi Notifikasi</div>
+        <div class="settings-body">
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Email Notifikasi</div>
+              <div class="toggle-desc">Terima notifikasi via email</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Notifikasi Pesanan</div>
+              <div class="toggle-desc">Update status pesanan real-time</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Promo & Penawaran</div>
+              <div class="toggle-desc">Info diskon dan promo terbaru</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Dark Mode</div>
+              <div class="toggle-desc">
+                Tampilan gelap untuk kenyamanan mata
+              </div>
+            </div>
+            <label class="toggle">
+              <input
+                type="checkbox"
+                id="darkToggleSettings"
+                onchange="toggleTheme()"
+              />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     FOOTER
+     ============================================================ -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-brand-logo">
+              <div
+                class="nav-logo-mark"
+                style="width: 32px; height: 32px; font-size: 16px"
+              >
+                ✿
+              </div>
+              <span class="footer-brand-text">Ascmimosa</span>
+            </div>
+            <p class="footer-desc">
+              Platform layanan sosial media terpercaya untuk meningkatkan
+              engagement akun Anda. Cepat, aman, dan terjangkau.
+            </p>
+            <div class="footer-socials">
+              <div class="footer-social">🐦</div>
+              <div class="footer-social">🎵</div>
+              <div class="footer-social">📸</div>
+              <div class="footer-social">📘</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Layanan</div>
+            <div class="footer-links">
+              <span class="footer-link">Twitter / X</span>
+              <span class="footer-link">TikTok</span>
+              <span class="footer-link">Instagram</span>
+              <span class="footer-link">Unblock IMEI</span>
+              <span class="footer-link">Live Stream</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Perusahaan</div>
+            <div class="footer-links">
+              <span class="footer-link">Tentang Kami</span>
+              <span class="footer-link">Blog</span>
+              <span class="footer-link">Karir</span>
+              <span class="footer-link">Partner</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Support</div>
+            <div class="footer-links">
+              <span class="footer-link">Pusat Bantuan</span>
+              <span class="footer-link">FAQ</span>
+              <span class="footer-link">Hubungi Kami</span>
+              <span class="footer-link">Kebijakan Privasi</span>
+              <span class="footer-link">Syarat & Ketentuan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2025 Ascmimosa. Semua hak dilindungi.</div>
+          <div class="footer-bottom-links">
+            <span class="footer-link" style="font-size: 12px">Privasi</span>
+            <span class="footer-link" style="font-size: 12px">Ketentuan</span>
+            <span class="footer-link" style="font-size: 12px">Cookie</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================================
+     LOGIN MODAL
+     ============================================================ -->
+    <div
+      class="modal-overlay"
+      id="loginModal"
+      onclick="closeModalOutside(event, 'loginModal')"
+    >
+      <div class="modal" style="position: relative">
+        <button class="modal-close" onclick="closeModal('loginModal')">
+          ✕
+        </button>
+        <div class="modal-logo">
+          <div class="modal-logo-mark">✿</div>
+          <div class="modal-title">Selamat Datang</div>
+          <div class="modal-subtitle">Masuk ke akun Ascmimosa kamu</div>
+        </div>
+        <div class="modal-social-btns">
+          <button class="social-login-btn">🐦 Twitter</button>
+          <button class="social-login-btn">📸 Instagram</button>
+        </div>
+        <div class="modal-divider">atau masuk dengan email</div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input
+            class="form-input"
+            type="email"
+            placeholder="email@contoh.com"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" placeholder="••••••••" />
+        </div>
+        <button
+          class="btn btn-primary"
+          style="width: 100%; justify-content: center; padding: 12px"
+        >
+          Masuk →
+        </button>
+        <div class="modal-footer">
+          Belum punya akun?
+          <a onclick="switchModal('loginModal', 'registerModal')"
+            >Daftar sekarang</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div
+      class="modal-overlay"
+      id="registerModal"
+      onclick="closeModalOutside(event, 'registerModal')"
+    >
+      <div class="modal" style="position: relative">
+        <button class="modal-close" onclick="closeModal('registerModal')">
+          ✕
+        </button>
+        <div class="modal-logo">
+          <div class="modal-logo-mark">🌸</div>
+          <div class="modal-title">Buat Akun Baru</div>
+          <div class="modal-subtitle">
+            Bergabung dengan Ascmimosa secara gratis
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap</label>
+          <input class="form-input" type="text" placeholder="Nama kamu..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input
+            class="form-input"
+            type="email"
+            placeholder="email@contoh.com"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input
+            class="form-input"
+            type="password"
+            placeholder="Minimal 8 karakter"
+          />
+        </div>
+        <button
+          class="btn btn-primary"
+          style="width: 100%; justify-content: center; padding: 12px"
+        >
+          Daftar Gratis ✨
+        </button>
+        <div class="modal-footer">
+          Sudah punya akun?
+          <a onclick="switchModal('registerModal', 'loginModal')"
+            >Masuk disini</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+    <script>
+      /* --- Loading Screen --- */
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loading-screen").classList.add("hidden");
+        }, 1200);
+      });
+
+      /* --- Navbar scroll --- */
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 20);
+      });
+
+      /* --- Dark Mode --- */
+      let isDark = false;
+      function toggleTheme() {
+        isDark = !isDark;
+        document.documentElement.setAttribute(
+          "data-theme",
+          isDark ? "dark" : "light",
+        );
+        document.getElementById("themeToggle").textContent = isDark
+          ? "☀️"
+          : "🌙";
+        const dsToggle = document.getElementById("darkToggleSettings");
+        if (dsToggle) dsToggle.checked = isDark;
+      }
+
+      /* --- Mobile Nav --- */
+      function toggleMobileNav() {
+        const nav = document.getElementById("mobileNav");
+        const burger = document.getElementById("hamburger");
+        nav.classList.toggle("open");
+        burger.classList.toggle("open");
+      }
+
+      /* --- Modals --- */
+      function openModal(type) {
+        document.getElementById(type + "Modal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function closeModalOutside(e, id) {
+        if (e.target === document.getElementById(id)) closeModal(id);
+      }
+
+      function switchModal(from, to) {
+        closeModal(from);
+        setTimeout(() => openModal(to.replace("Modal", "")), 200);
+      }
+
+      /* --- Notification Panel Toggle --- */
+      function toggleNotif() {
+        // Simple visual feedback
+        const panel = document.getElementById("notifPanel");
+        if (panel) {
+          panel.style.outline = "2px solid var(--accent)";
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          setTimeout(() => {
+            panel.style.outline = "";
+          }, 1500);
+        }
+      }
+
+      /* --- Price Pill Toggle --- */
+      function togglePill(el) {
+        el.classList.toggle("selected");
+      }
+
+      /* --- Follow Toggle --- */
+      function toggleFollow(btn) {
+        const isFollowing = btn.classList.contains("following");
+        btn.classList.toggle("following", !isFollowing);
+        btn.textContent = isFollowing ? "Follow" : "Mengikuti";
+      }
+
+      /* --- Chat Send --- */
+      function sendChat(e) {
+        if (e.key === "Enter") sendChatBtn();
+      }
+
+      function sendChatBtn() {
+        const input = document.getElementById("chatInput");
+        const text = input.value.trim();
+        if (!text) return;
+
+        const msgs = document.getElementById("chatMessages");
+        const el = document.createElement("div");
+        el.className = "message self";
+        el.innerHTML = `<div class="msg-bubble">${text}</div>`;
+        msgs.appendChild(el);
+        input.value = "";
+        msgs.scrollTop = msgs.scrollHeight;
+
+        setTimeout(() => {
+          const reply = document.createElement("div");
+          reply.className = "message";
+          reply.innerHTML = `
+        <div class="fc-avatar" style="width:30px;height:30px;font-size:12px;flex-shrink:0;">A</div>
+        <div class="msg-bubble">Terima kasih pesannya! Admin akan segera merespons 🌸</div>
+      `;
+          msgs.appendChild(reply);
+          msgs.scrollTop = msgs.scrollHeight;
+        }, 1000);
+      }
+
+      /* --- Like Button --- */
+      document.querySelectorAll(".action-btn.like").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.classList.toggle("active");
+        });
+      });
+    </script>
+  </body>
+</html>
+HTMLEOF echo "Done"
